@@ -1,0 +1,532 @@
+/ ===== Matrix Calculator (simple) - MARIE =====
+/ Settings: Input = Decimal, Output = ASCII
+
+/ ---- reserve arrays A, B, R (JNS saves the start address)
+        JNS CaptA
+MatA,   DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+CaptA,  HEX 0
+        JNS CaptB
+MatB,   DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+CaptB,  HEX 0
+        JNS CaptR
+MatR,   DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+        DEC 0
+CaptR,  HEX 0
+
+/ ---- choose size (2 or 3)
+SizeAsk, JNS PrintStr
+            DEC 83    / 'S'
+            DEC 105    / 'i'
+            DEC 122    / 'z'
+            DEC 101    / 'e'
+            DEC 32    / ' '
+            DEC 40    / '('
+            DEC 50    / '2'
+            DEC 32    / ' '
+            DEC 111    / 'o'
+            DEC 114    / 'r'
+            DEC 32    / ' '
+            DEC 51    / '3'
+            DEC 41    / ')'
+            DEC 58    / ':'
+            DEC 32    / ' '
+            DEC 0    / end of string
+        Input
+        Store N
+        Subt Two
+        Skipcond 400
+        Jump Chk3
+        Load Four
+        Store N2
+        Jump Go
+Chk3,   Load N
+        Subt Three
+        Skipcond 400
+        Jump Bad
+        Load Nine
+        Store N2
+        Jump Go
+Bad,    JNS PrintStr
+            DEC 73    / 'I'
+            DEC 110    / 'n'
+            DEC 118    / 'v'
+            DEC 97    / 'a'
+            DEC 108    / 'l'
+            DEC 105    / 'i'
+            DEC 100    / 'd'
+            DEC 32    / ' '
+            DEC 115    / 's'
+            DEC 105    / 'i'
+            DEC 122    / 'z'
+            DEC 101    / 'e'
+            DEC 33    / '!'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Jump SizeAsk
+
+/ ---- read A and B
+Go,     JNS PrintStr
+            DEC 69    / 'E'
+            DEC 110    / 'n'
+            DEC 116    / 't'
+            DEC 101    / 'e'
+            DEC 114    / 'r'
+            DEC 32    / ' '
+            DEC 65    / 'A'
+            DEC 58    / ':'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Load CaptA
+        Store Base
+        JNS ReadMat
+        JNS PrintStr
+            DEC 69    / 'E'
+            DEC 110    / 'n'
+            DEC 116    / 't'
+            DEC 101    / 'e'
+            DEC 114    / 'r'
+            DEC 32    / ' '
+            DEC 66    / 'B'
+            DEC 58    / ':'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Load CaptB
+        Store Base
+        JNS ReadMat
+
+/ ---- menu
+Menu,   JNS PrintStr
+            DEC 10    / newline
+            DEC 49    / '1'
+            DEC 45    / '-'
+            DEC 65    / 'A'
+            DEC 100    / 'd'
+            DEC 100    / 'd'
+            DEC 32    / ' '
+            DEC 50    / '2'
+            DEC 45    / '-'
+            DEC 83    / 'S'
+            DEC 117    / 'u'
+            DEC 98    / 'b'
+            DEC 32    / ' '
+            DEC 51    / '3'
+            DEC 45    / '-'
+            DEC 69    / 'E'
+            DEC 120    / 'x'
+            DEC 105    / 'i'
+            DEC 116    / 't'
+            DEC 32    / ' '
+            DEC 52    / '4'
+            DEC 45    / '-'
+            DEC 77    / 'M'
+            DEC 117    / 'u'
+            DEC 108    / 'l'
+            DEC 10    / newline
+            DEC 67    / 'C'
+            DEC 104    / 'h'
+            DEC 111    / 'o'
+            DEC 105    / 'i'
+            DEC 99    / 'c'
+            DEC 101    / 'e'
+            DEC 58    / ':'
+            DEC 32    / ' '
+            DEC 0    / end of string
+        Input
+        Store Choice
+        Subt One
+        Skipcond 400
+        Jump Ch2
+        Load One
+        Store Op
+        Jump AddSub
+Ch2,    Load Choice
+        Subt Two
+        Skipcond 400
+        Jump Ch3
+        Load Two
+        Store Op
+        Jump AddSub
+Ch3,    Load Choice
+        Subt Three
+        Skipcond 400
+        Jump Ch4
+        JNS PrintStr
+            DEC 66    / 'B'
+            DEC 121    / 'y'
+            DEC 101    / 'e'
+            DEC 33    / '!'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Halt
+Ch4,    Load Choice
+        Subt Four
+        Skipcond 400
+        Jump Inval
+        Jump DoMul
+Inval,  JNS PrintStr
+            DEC 73    / 'I'
+            DEC 110    / 'n'
+            DEC 118    / 'v'
+            DEC 97    / 'a'
+            DEC 108    / 'l'
+            DEC 105    / 'i'
+            DEC 100    / 'd'
+            DEC 32    / ' '
+            DEC 99    / 'c'
+            DEC 104    / 'h'
+            DEC 111    / 'o'
+            DEC 105    / 'i'
+            DEC 99    / 'c'
+            DEC 101    / 'e'
+            DEC 33    / '!'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Jump Menu
+
+/ ---- R = A + B  or  A - B
+AddSub, Clear
+        Store Idx
+ASLoop, Load Idx
+        Subt N2
+        Skipcond 000
+        Jump Show
+        Load CaptA
+        Add Idx
+        Store Ptr
+        LoadI Ptr
+        Store X
+        Load CaptB
+        Add Idx
+        Store Ptr
+        LoadI Ptr
+        Store Y
+        Load Op
+        Subt One
+        Skipcond 400
+        Jump DoSub
+        Load X
+        Add Y
+        Jump Put
+DoSub,  Load X
+        Subt Y
+Put,    Store X
+        Load CaptR
+        Add Idx
+        Store Ptr
+        Load X
+        StoreI Ptr
+        Load Idx
+        Add One
+        Store Idx
+        Jump ASLoop
+
+/ ---- R = A x B
+DoMul,  Clear
+        Store I
+        Store RowI
+        Store Idx
+MRow,   Load I
+        Subt N
+        Skipcond 000
+        Jump Show
+        Clear
+        Store J
+MCol,   Load J
+        Subt N
+        Skipcond 000
+        Jump MNext
+        Clear
+        Store Sum
+        Store K
+        Load RowI
+        Store AIdx
+        Load J
+        Store BIdx
+MK,     Load K
+        Subt N
+        Skipcond 000
+        Jump MPut
+        Load CaptA
+        Add AIdx
+        Store Ptr
+        LoadI Ptr
+        Store X
+        Load CaptB
+        Add BIdx
+        Store Ptr
+        LoadI Ptr
+        Store Y
+        JNS Mul
+        Load Sum
+        Add Prod
+        Store Sum
+        Load AIdx
+        Add One
+        Store AIdx
+        Load BIdx
+        Add N
+        Store BIdx
+        Load K
+        Add One
+        Store K
+        Jump MK
+MPut,   Load CaptR
+        Add Idx
+        Store Ptr
+        Load Sum
+        StoreI Ptr
+        Load Idx
+        Add One
+        Store Idx
+        Load J
+        Add One
+        Store J
+        Jump MCol
+MNext,  Load RowI
+        Add N
+        Store RowI
+        Load I
+        Add One
+        Store I
+        Jump MRow
+
+/ ---- print result and return to menu
+Show,   JNS PrintStr
+            DEC 82    / 'R'
+            DEC 101    / 'e'
+            DEC 115    / 's'
+            DEC 117    / 'u'
+            DEC 108    / 'l'
+            DEC 116    / 't'
+            DEC 58    / ':'
+            DEC 10    / newline
+            DEC 0    / end of string
+        Load CaptR
+        Store Base
+        JNS PrintMat
+        Jump Menu
+
+/ ===== SUBROUTINES =====
+/ PrintStr: prints the text stored right after the JNS call
+PrintStr, HEX 0
+        Load PrintStr
+        Store SP
+PSLoop, LoadI SP
+        Skipcond 400
+        Jump PSChar
+        Load SP
+        Add One
+        Store PrintStr
+        JumpI PrintStr
+PSChar, Output
+        Load SP
+        Add One
+        Store SP
+        Jump PSLoop
+
+/ ReadMat: read N*N numbers into the array at Base
+ReadMat, HEX 0
+        Clear
+        Store Idx
+RLoop,  Load Idx
+        Subt N2
+        Skipcond 000
+        Jump RDone
+        JNS PrintStr
+            DEC 63    / '?'
+            DEC 32    / ' '
+            DEC 0    / end of string
+        Input
+        Store X
+        Load Ten
+        Output
+        Load Base
+        Add Idx
+        Store Ptr
+        Load X
+        StoreI Ptr
+        Load Idx
+        Add One
+        Store Idx
+        Jump RLoop
+RDone,  JumpI ReadMat
+
+/ PrintMat: print the N x N array at Base, one row per line
+PrintMat, HEX 0
+        Clear
+        Store Idx
+        Store Col
+PLoop,  Load Idx
+        Subt N2
+        Skipcond 000
+        Jump PDone
+        Load Base
+        Add Idx
+        Store Ptr
+        LoadI Ptr
+        JNS PrintNum
+        Load Space
+        Output
+        Output
+        Load Col
+        Add One
+        Store Col
+        Subt N
+        Skipcond 400
+        Jump PNext
+        Load Ten
+        Output
+        Clear
+        Store Col
+PNext,  Load Idx
+        Add One
+        Store Idx
+        Jump PLoop
+PDone,  JumpI PrintMat
+
+/ PrintNum: print the signed number in AC
+PrintNum, HEX 0
+        Store Val
+        Clear
+        Store Started
+        Load Val
+        Skipcond 000
+        Jump PNPos
+        Load Minus
+        Output
+        Clear
+        Subt Val
+        Store Val
+PNPos,  Load P4
+        Store Pw
+        JNS Dig
+        Load P3
+        Store Pw
+        JNS Dig
+        Load P2
+        Store Pw
+        JNS Dig
+        Load Ten
+        Store Pw
+        JNS Dig
+        Load One
+        Store Pw
+        JNS Dig
+        JumpI PrintNum
+
+/ Dig: print one digit of Val for place value Pw (no leading zeros)
+Dig,    HEX 0
+        Clear
+        Store D
+DLoop,  Load Val
+        Subt Pw
+        Skipcond 000
+        Jump DSub
+        Jump DEnd
+DSub,   Store Val
+        Load D
+        Add One
+        Store D
+        Jump DLoop
+DEnd,   Load D
+        Skipcond 400
+        Jump DOut
+        Load Started
+        Skipcond 800
+        Jump DLast
+        Jump DOut
+DLast,  Load Pw
+        Subt One
+        Skipcond 400
+        Jump DRet
+DOut,   Load D
+        Add Ascii0
+        Output
+        Load One
+        Store Started
+DRet,   JumpI Dig
+
+/ Mul: Prod = X * Y  (repeated addition, handles negatives)
+Mul,    HEX 0
+        Clear
+        Store Prod
+        Load Y
+        Skipcond 000
+        Jump MLoop
+        Clear
+        Subt Y
+        Store Y
+        Clear
+        Subt X
+        Store X
+MLoop,  Load Y
+        Skipcond 800
+        Jump MEnd
+        Load Prod
+        Add X
+        Store Prod
+        Load Y
+        Subt One
+        Store Y
+        Jump MLoop
+MEnd,   JumpI Mul
+
+/ ===== DATA =====
+N,      DEC 0
+N2,     DEC 0
+I,      DEC 0
+J,      DEC 0
+K,      DEC 0
+Idx,    DEC 0
+Col,    DEC 0
+Ptr,    DEC 0
+Base,   DEC 0
+Choice, DEC 0
+Op,     DEC 0
+X,      DEC 0
+Y,      DEC 0
+Prod,   DEC 0
+Sum,    DEC 0
+RowI,   DEC 0
+AIdx,   DEC 0
+BIdx,   DEC 0
+Val,    DEC 0
+Pw,     DEC 0
+D,      DEC 0
+Started, DEC 0
+SP,     DEC 0
+One,    DEC 1
+Two,    DEC 2
+Three,  DEC 3
+Four,   DEC 4
+Nine,   DEC 9
+Ten,    DEC 10
+P2,     DEC 100
+P3,     DEC 1000
+P4,     DEC 10000
+Space,  DEC 32
+Minus,  DEC 45
+Ascii0, DEC 48
